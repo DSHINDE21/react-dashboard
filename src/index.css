@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+@import 'ag-grid-community/styles/ag-grid.css';
+@import 'ag-grid-community/styles/ag-theme-quartz.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-indigo-500 dark:outline-indigo-400;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+@utility not-sr-only {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+.ag-theme-quartz {
+  --ag-header-background-color: #eef2ff;
+  --ag-header-foreground-color: #312e81;
+  --ag-header-cell-hover-background-color: #e0e7ff;
+  --ag-border-color: #cbd5e1;
+  --ag-row-hover-color: #f8fafc;
+  --ag-selected-row-background-color: #eef2ff;
+  --ag-background-color: #ffffff;
+  --ag-foreground-color: #0f172a;
+  --ag-secondary-foreground-color: #475569;
+  --ag-font-family: ui-sans-serif, system-ui, sans-serif;
+  --ag-font-size: 14px;
+  --ag-grid-size: 6px;
+  --ag-accent-color: #4f46e5;
+}
+
+.dark .ag-theme-quartz-dark {
+  --ag-header-background-color: #1e1b4b;
+  --ag-header-foreground-color: #e0e7ff;
+  --ag-header-cell-hover-background-color: #312e81;
+  --ag-border-color: #334155;
+  --ag-row-hover-color: #1e293b;
+  --ag-selected-row-background-color: #312e81;
+  --ag-background-color: #0f172a;
+  --ag-foreground-color: #f8fafc;
+  --ag-secondary-foreground-color: #cbd5e1;
+  --ag-font-family: ui-sans-serif, system-ui, sans-serif;
+  --ag-font-size: 14px;
+  --ag-grid-size: 6px;
+  --ag-accent-color: #818cf8;
+}
+
+.grid-scroll-shell {
+  @apply -mx-1 overflow-x-auto px-1 sm:mx-0 sm:px-0;
+}
+
+.grid-scroll-shell .ag-root-wrapper {
+  min-width: 640px;
+}
+
+@media (min-width: 640px) {
+  .grid-scroll-shell .ag-root-wrapper {
+    min-width: 0;
+  }
+}
+
+.input-field {
+  @apply min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm transition placeholder:text-slate-400 focus-visible:border-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus-visible:border-indigo-400 dark:focus-visible:ring-indigo-950;
+}
